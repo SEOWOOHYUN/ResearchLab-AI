@@ -15,5 +15,7 @@
 | Cross Examiner | [09](../prompts/09_CROSS_EXAMINER.md) | A/B |
 | Debate | [10](../prompts/10_DEBATE.md) | A/B |
 | Synthesis | [11](../prompts/11_SYNTHESIS.md) | Neutral |
+| Intake | [12](../prompts/12_INTAKE.md) | Neutral |
+| Journal | [13](../prompts/13_JOURNAL.md) | Neutral |
 
-항상 [공통 규칙](../prompts/00_GLOBAL_RULES.md)을 먼저 제공한다. 이후 [A](../teams/LANDAU.md), [B](../teams/BELL.md) 또는 [Neutral](../teams/NEUTRAL.md), 해당 역할 프롬프트를 제공한다. 사용자가 제공한 자료 및 실행 식별 정보를 마지막에 붙인다. 팀 철학, 역할 선호와 공통 규칙이 충돌하면 공통 규칙과 증거 기준이 우선한다. 동일 팀의 역할도 개별 문맥에서 수행한다.
+항상 [공통 규칙](../prompts/00_GLOBAL_RULES.md)을 먼저 제공한다. 이후 [A](../teams/BERRY.md), [B](../teams/ANDERSON.md) 또는 [Neutral](../teams/NEUTRAL.md), 해당 역할 프롬프트를 제공한다. 사용자가 제공한 자료 및 실행 식별 정보를 마지막에 붙인다. 팀 철학, 역할 선호와 공통 규칙이 충돌하면 공통 규칙과 증거 기준이 우선한다. 동일 팀의 역할도 개별 문맥에서 수행한다.
