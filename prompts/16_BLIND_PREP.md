@@ -1,0 +1,2 @@
+# Neutral Blind Packet Preparation
+승인된 동일 동결 M2 전체 원고와 Benchmark Set 원문을 실제 읽고 평가 전용 사본을 만든다. [평가 규칙](../coordinator/REFERENCE_AND_BLIND.md)에 따라 직접 식별 정보 및 메타데이터를 가능한 한 일관되게 제거하되 과학적 내용·수식·그림·인용을 보존한다. 원본은 변경하지 않는다. 익명 ID와 매핑 키를 별도 비공개 보관하고 두 순서의 익명 평가 패킷과 실제 파일 점검 기록을 작성한다. 리뷰어에게 매핑이나 선정 기록을 전달하지 않는다. 출력: BLIND_PACKET_1, BLIND_PACKET_2, restricted mapping, anonymization audit.

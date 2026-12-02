@@ -27,3 +27,6 @@ stages.json의 dependencies는 선행 결과가 동결되어야 한다는 뜻이
 각 병렬 쌍의 응답을 모두 동결한 후 다음 단계에 전달한다. 토론 종료 조건에 도달하면 종료 사유와 미합의 쟁점을 기록한다. 최대 2회라는 기존 상한과 G0~G4 승인 규칙은 유지한다. 승인 기록과 학술 입력을 별도 구획으로 전달한다. 원문, 버전, 근거 ID를 보존하고 조정자의 자의적인 요약으로 대체하지 않는다.
 
 M2 단계에는 전체 M0 및 승인 자료와 허용된 동결 보고서를 제공한다. A_M2_CHECK/B_M2_CHECK 및 FINAL의 M2 허용 입력은 패치 목록이 아니라 [전체 M2 원고 파일](../templates/M2_MANUSCRIPT.md)과 관련 자산·보충 자료·변경 추적 문서이다. 같은 동결 버전을 전달하고 실제 접근 여부를 확인한다. 두 팀의 M2 검토 응답은 양쪽 동결 이후 FINAL에 전달한다. 최종 원고 파일 및 검증 보고서는 승인된 비공개 위치에서 사용자에게 제공한다.
+
+## 추가 자료 및 제한 입력
+[자료 추가](MATERIAL_UPDATES.md)에 따른 승인 자료 스냅샷은 관련 역할에만 전달한다. 공통 입력이 동일해야 하는 비교 단계에는 동일한 자료 버전을 적용한다. BENCHMARK_SELECT / BLIND_PREP / BLIND_1 / BLIND_2 / BLIND_CALIBRATE에는 [제한 입력 규칙](REFERENCE_AND_BLIND.md)이 일반 M0/C0 및 공통 입력 규칙보다 우선한다. stages.json의 input_policy와 artifact_allowlist에 따라 패킷만 제공하며 dependency나 allowed_reports가 전체 산출물 공개 권한을 뜻하지 않는다. 두 리뷰어에는 서로의 응답과 매핑 키, 이전 연구 결과를 전달하지 않는다. BLIND_CALIBRATE는 동결된 두 리뷰와 매핑만 받아 비교한다. G4 전에 결과를 수집한다.
