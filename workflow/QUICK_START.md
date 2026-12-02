@@ -5,3 +5,5 @@ Work 또는 사용 가능한 Dot을 연다. [START.md](../START.md)의 실행 �
 조정자가 [단계 정의](../coordinator/stages.json)와 [전달 규칙](../coordinator/ROUTING_RULES.md)에 따라 역할별 프롬프트 및 산출물을 전달한다. 사용자 역할은 게재지 입력, Charter 승인, 필요시 핵심 변경 승인, 최종 결정이다. 별도 API와 추가 결제를 하지 않는다.
 
 G0 기능 점검은 최초 테스트 응답의 독립성뿐 아니라 양 가상 결과 동결 후 상호 전달 및 후속 검토도 확인한다. 실제 연구에서도 [자료 전달 규칙](../coordinator/ROUTING_RULES.md)에 따라 초기 독립 판단과 이후 정보 교환을 분리한다.
+
+G4에서는 [M2 전체 통합 원고](../templates/M2_MANUSCRIPT.md)와 최종 검증 보고서 등을 확인한다. 패치 목록만 받는 것이 기본 산출물이 아니다.

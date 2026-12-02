@@ -1,5 +1,5 @@
 {
-  "version": "0.6.2",
+  "version": "0.6.3",
   "runtimes": [
     "work",
     "dot"
@@ -776,7 +776,7 @@
         "A_D2",
         "B_D2"
       ],
-      "output": "SYNTHESIS_REPORT + M2 patches + RESPONSE_LETTER",
+      "output": "M2_MANUSCRIPT (full standalone manuscript file + applicable supplementary materials and assets) + SYNTHESIS_REPORT + CHANGE_LOG + RESPONSE_LETTER + HANDOFF",
       "gate": "G2"
     },
     {
@@ -817,7 +817,7 @@
         "B_D2",
         "M2"
       ],
-      "output": "M2 independent critique",
+      "output": "M2 independent critique of the same frozen full manuscript + CROSS_REVIEW + HANDOFF",
       "gate": "G2"
     },
     {
@@ -858,7 +858,7 @@
         "B_D2",
         "M2"
       ],
-      "output": "M2 independent critique",
+      "output": "M2 independent critique of the same frozen full manuscript + CROSS_REVIEW + HANDOFF",
       "gate": "G2"
     },
     {
@@ -902,7 +902,7 @@
         "A_M2_CHECK",
         "B_M2_CHECK"
       ],
-      "output": "VERIFICATION_REPORT + readiness recommendation",
+      "output": "VERIFICATION_REPORT of the same frozen full M2 manuscript + separate completeness/readiness recommendation + HANDOFF",
       "gate": "G2"
     }
   ]
