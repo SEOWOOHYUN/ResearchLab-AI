@@ -1,0 +1,909 @@
+{
+  "version": "0.6.0",
+  "runtimes": [
+    "work",
+    "dot"
+  ],
+  "required_gate_before_review": "G2",
+  "gates": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "max_debate_rounds": 2,
+  "steps": [
+    {
+      "id": "INTAKE",
+      "team": "neutral",
+      "role": "intake",
+      "dependencies": [],
+      "allowed_reports": [],
+      "output": "RESEARCH_CHARTER draft",
+      "gate": "G1"
+    },
+    {
+      "id": "JOURNAL",
+      "team": "neutral",
+      "role": "journal",
+      "dependencies": [],
+      "allowed_reports": [],
+      "output": "JOURNAL_PROFILE",
+      "gate": "G1"
+    },
+    {
+      "id": "A_R1",
+      "team": "A",
+      "role": "reviewer1",
+      "dependencies": [
+        "INTAKE",
+        "JOURNAL"
+      ],
+      "allowed_reports": [],
+      "output": "REVIEW_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "A_R2",
+      "team": "A",
+      "role": "reviewer2",
+      "dependencies": [
+        "INTAKE",
+        "JOURNAL"
+      ],
+      "allowed_reports": [],
+      "output": "REVIEW_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "A_R3",
+      "team": "A",
+      "role": "reviewer3",
+      "dependencies": [
+        "INTAKE",
+        "JOURNAL"
+      ],
+      "allowed_reports": [],
+      "output": "REVIEW_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "B_R1",
+      "team": "B",
+      "role": "reviewer1",
+      "dependencies": [
+        "INTAKE",
+        "JOURNAL"
+      ],
+      "allowed_reports": [],
+      "output": "REVIEW_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "B_R2",
+      "team": "B",
+      "role": "reviewer2",
+      "dependencies": [
+        "INTAKE",
+        "JOURNAL"
+      ],
+      "allowed_reports": [],
+      "output": "REVIEW_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "B_R3",
+      "team": "B",
+      "role": "reviewer3",
+      "dependencies": [
+        "INTAKE",
+        "JOURNAL"
+      ],
+      "allowed_reports": [],
+      "output": "REVIEW_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "A_ED",
+      "team": "A",
+      "role": "editor",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3"
+      ],
+      "output": "EDITOR_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "B_ED",
+      "team": "B",
+      "role": "editor",
+      "dependencies": [
+        "B_R1",
+        "B_R2",
+        "B_R3"
+      ],
+      "allowed_reports": [
+        "B_R1",
+        "B_R2",
+        "B_R3"
+      ],
+      "output": "EDITOR_REPORT + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "A_PI",
+      "team": "A",
+      "role": "pi",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED"
+      ],
+      "allowed_reports": [
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "B_ED"
+      ],
+      "output": "TASKS + classification",
+      "gate": "G2"
+    },
+    {
+      "id": "A_PRE",
+      "team": "neutral",
+      "role": "verifier",
+      "dependencies": [
+        "A_PI"
+      ],
+      "allowed_reports": [
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "B_ED",
+        "A_PI"
+      ],
+      "output": "VERIFICATION_REPORT PRE",
+      "gate": "G2"
+    },
+    {
+      "id": "A_PHD",
+      "team": "A",
+      "role": "phd",
+      "dependencies": [
+        "A_PRE"
+      ],
+      "allowed_reports": [
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "B_ED",
+        "A_PI",
+        "A_PRE"
+      ],
+      "output": "TASKS + RESEARCH_LOG",
+      "gate": "G2"
+    },
+    {
+      "id": "A_MS",
+      "team": "A",
+      "role": "ms",
+      "dependencies": [
+        "A_PHD"
+      ],
+      "allowed_reports": [
+        "A_PI",
+        "A_PHD"
+      ],
+      "output": "RESEARCH_LOG + artifacts",
+      "gate": "G2"
+    },
+    {
+      "id": "A_PHD_CHECK",
+      "team": "A",
+      "role": "phd",
+      "dependencies": [
+        "A_MS"
+      ],
+      "allowed_reports": [
+        "A_PI",
+        "A_PHD",
+        "A_MS"
+      ],
+      "output": "verified results",
+      "gate": "G2"
+    },
+    {
+      "id": "A_M1",
+      "team": "A",
+      "role": "pi",
+      "dependencies": [
+        "A_PHD_CHECK"
+      ],
+      "allowed_reports": [
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK"
+      ],
+      "output": "M1 patch + CHANGE_LOG + RESPONSE_LETTER",
+      "gate": "G2"
+    },
+    {
+      "id": "A_POST",
+      "team": "neutral",
+      "role": "verifier",
+      "dependencies": [
+        "A_M1"
+      ],
+      "allowed_reports": [
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1"
+      ],
+      "output": "VERIFICATION_REPORT POST",
+      "gate": "G2"
+    },
+    {
+      "id": "B_PI",
+      "team": "B",
+      "role": "pi",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "A_ED"
+      ],
+      "output": "TASKS + classification",
+      "gate": "G2"
+    },
+    {
+      "id": "B_PRE",
+      "team": "neutral",
+      "role": "verifier",
+      "dependencies": [
+        "B_PI"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "A_ED",
+        "B_PI"
+      ],
+      "output": "VERIFICATION_REPORT PRE",
+      "gate": "G2"
+    },
+    {
+      "id": "B_PHD",
+      "team": "B",
+      "role": "phd",
+      "dependencies": [
+        "B_PRE"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "A_ED",
+        "B_PI",
+        "B_PRE"
+      ],
+      "output": "TASKS + RESEARCH_LOG",
+      "gate": "G2"
+    },
+    {
+      "id": "B_MS",
+      "team": "B",
+      "role": "ms",
+      "dependencies": [
+        "B_PHD"
+      ],
+      "allowed_reports": [
+        "B_PI",
+        "B_PHD"
+      ],
+      "output": "RESEARCH_LOG + artifacts",
+      "gate": "G2"
+    },
+    {
+      "id": "B_PHD_CHECK",
+      "team": "B",
+      "role": "phd",
+      "dependencies": [
+        "B_MS"
+      ],
+      "allowed_reports": [
+        "B_PI",
+        "B_PHD",
+        "B_MS"
+      ],
+      "output": "verified results",
+      "gate": "G2"
+    },
+    {
+      "id": "B_M1",
+      "team": "B",
+      "role": "pi",
+      "dependencies": [
+        "B_PHD_CHECK"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "A_ED",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK"
+      ],
+      "output": "M1 patch + CHANGE_LOG + RESPONSE_LETTER",
+      "gate": "G2"
+    },
+    {
+      "id": "B_POST",
+      "team": "neutral",
+      "role": "verifier",
+      "dependencies": [
+        "B_M1"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "A_ED",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1"
+      ],
+      "output": "VERIFICATION_REPORT POST",
+      "gate": "G2"
+    },
+    {
+      "id": "A_CROSS",
+      "team": "A",
+      "role": "cross",
+      "dependencies": [
+        "A_POST",
+        "B_POST"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST"
+      ],
+      "output": "CROSS_REVIEW",
+      "gate": "G2"
+    },
+    {
+      "id": "B_CROSS",
+      "team": "B",
+      "role": "cross",
+      "dependencies": [
+        "A_POST",
+        "B_POST"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST"
+      ],
+      "output": "CROSS_REVIEW",
+      "gate": "G2"
+    },
+    {
+      "id": "A_D1",
+      "team": "A",
+      "role": "debate",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS"
+      ],
+      "output": "DEBATE_ROUND",
+      "gate": "G2"
+    },
+    {
+      "id": "B_D1",
+      "team": "B",
+      "role": "debate",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS"
+      ],
+      "output": "DEBATE_ROUND",
+      "gate": "G2"
+    },
+    {
+      "id": "A_D2",
+      "team": "A",
+      "role": "debate",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1"
+      ],
+      "output": "DEBATE_ROUND",
+      "gate": "G2"
+    },
+    {
+      "id": "B_D2",
+      "team": "B",
+      "role": "debate",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1"
+      ],
+      "output": "DEBATE_ROUND",
+      "gate": "G2"
+    },
+    {
+      "id": "M2",
+      "team": "neutral",
+      "role": "synthesis",
+      "dependencies": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1",
+        "A_D2",
+        "B_D2"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1",
+        "A_D2",
+        "B_D2"
+      ],
+      "output": "SYNTHESIS_REPORT + M2 patches + RESPONSE_LETTER",
+      "gate": "G2"
+    },
+    {
+      "id": "A_M2_CHECK",
+      "team": "A",
+      "role": "cross",
+      "dependencies": [
+        "M2"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1",
+        "A_D2",
+        "B_D2",
+        "M2"
+      ],
+      "output": "M2 independent critique",
+      "gate": "G2"
+    },
+    {
+      "id": "B_M2_CHECK",
+      "team": "B",
+      "role": "cross",
+      "dependencies": [
+        "M2"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1",
+        "A_D2",
+        "B_D2",
+        "M2"
+      ],
+      "output": "M2 independent critique",
+      "gate": "G2"
+    },
+    {
+      "id": "FINAL",
+      "team": "neutral",
+      "role": "verifier",
+      "dependencies": [
+        "A_M2_CHECK",
+        "B_M2_CHECK"
+      ],
+      "allowed_reports": [
+        "A_R1",
+        "A_R2",
+        "A_R3",
+        "B_R1",
+        "B_R2",
+        "B_R3",
+        "A_ED",
+        "B_ED",
+        "A_PI",
+        "A_PRE",
+        "A_PHD",
+        "A_MS",
+        "A_PHD_CHECK",
+        "A_M1",
+        "A_POST",
+        "B_PI",
+        "B_PRE",
+        "B_PHD",
+        "B_MS",
+        "B_PHD_CHECK",
+        "B_M1",
+        "B_POST",
+        "A_CROSS",
+        "B_CROSS",
+        "A_D1",
+        "B_D1",
+        "A_D2",
+        "B_D2",
+        "M2",
+        "A_M2_CHECK",
+        "B_M2_CHECK"
+      ],
+      "output": "VERIFICATION_REPORT + readiness recommendation",
+      "gate": "G2"
+    }
+  ]
+}
