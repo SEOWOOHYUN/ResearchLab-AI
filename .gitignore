@@ -1,0 +1,18 @@
+# Public template repository: never commit actual research data.
+/private/
+/projects/
+/runs/
+/inputs/
+/reviews/
+/tasks/
+/evidence/
+/revisions/
+/approvals/
+*.pdf
+*.tex
+*.bib
+*.csv
+*.ipynb
+.env
+.env.*
+.DS_Store
