@@ -11,3 +11,5 @@
 [단계 정의](stages.json), [전달 규칙](ROUTING_RULES.md), [승인 규칙](APPROVAL_RULES.md), [상태 관리](STATE_MANAGEMENT.md)를 모두 따른다.
 
 [업무 위임 승인 전달](DELEGATION_AUTHORIZATION.md)은 모든 하위 작업에 적용한다. 사용자 승인 원문과 해당 작업의 허용 범위를 최초 요청에 포함한다. 승인 정보 전달은 학술적 문맥 상속과 구분한다. 조정자가 승인 권한을 생성하거나 확대할 수 없고 네이티브 플랫폼 승인이나 도구 권한을 대체하지 않는다.
+
+[자료 추가](MATERIAL_UPDATES.md) 및 [Reference/Benchmark와 블라인드 평가](REFERENCE_AND_BLIND.md)를 적용한다. 조정자는 사용자 새 자료를 접수하고 전달하며 학술 영향 판단은 독립 역할에 위임한다. STALE 산출물을 최신으로 취급하지 않는다. 실행 중 메시지를 실제 수신하지 못하면 다음 상호작용에서 처리한다. 블라인드 역할의 제한 입력은 일반 공통 입력보다 우선한다.

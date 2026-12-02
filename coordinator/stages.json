@@ -1,5 +1,5 @@
 {
-  "version": "0.6.3",
+  "version": "0.7.0",
   "runtimes": [
     "work",
     "dot"
@@ -30,6 +30,22 @@
       "dependencies": [],
       "allowed_reports": [],
       "output": "JOURNAL_PROFILE",
+      "gate": "G1"
+    },
+    {
+      "id": "BENCHMARK_SELECT",
+      "team": "neutral",
+      "role": "benchmark_select",
+      "dependencies": [],
+      "allowed_reports": [],
+      "artifact_allowlist": [
+        "public topic/method/type",
+        "target venue",
+        "approved benchmark candidates",
+        "deduplication check"
+      ],
+      "input_policy": "restricted; no common inputs",
+      "output": "restricted BENCHMARK_SET + HANDOFF",
       "gate": "G1"
     },
     {
@@ -904,6 +920,112 @@
       ],
       "output": "VERIFICATION_REPORT of the same frozen full M2 manuscript + separate completeness/readiness recommendation + HANDOFF",
       "gate": "G2"
+    },
+    {
+      "id": "BLIND_PREP",
+      "team": "neutral",
+      "role": "blind_prep",
+      "dependencies": [
+        "FINAL",
+        "BENCHMARK_SELECT"
+      ],
+      "allowed_reports": [
+        "M2",
+        "BENCHMARK_SELECT"
+      ],
+      "artifact_allowlist": [
+        "frozen full M2 manuscript only",
+        "benchmark manuscripts",
+        "sanitized official journal criteria"
+      ],
+      "input_policy": "restricted; no common inputs; do not forward source report metadata",
+      "output": "BLIND_PACKET_1 + BLIND_PACKET_2 + restricted mapping + anonymization audit",
+      "gate": "G2"
+    },
+    {
+      "id": "BLIND_1",
+      "team": "neutral",
+      "role": "blind_reviewer",
+      "dependencies": [
+        "BLIND_PREP"
+      ],
+      "allowed_reports": [
+        "BLIND_PREP"
+      ],
+      "artifact_allowlist": [
+        "BLIND_PACKET_1",
+        "sanitized official journal criteria",
+        "non-identifying scoped authorization"
+      ],
+      "input_policy": "restricted; fresh context; no common inputs or mapping",
+      "output": "BLIND_REVIEW + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "BLIND_2",
+      "team": "neutral",
+      "role": "blind_reviewer",
+      "dependencies": [
+        "BLIND_PREP"
+      ],
+      "allowed_reports": [
+        "BLIND_PREP"
+      ],
+      "artifact_allowlist": [
+        "BLIND_PACKET_2",
+        "sanitized official journal criteria",
+        "non-identifying scoped authorization"
+      ],
+      "input_policy": "restricted; fresh context; no common inputs or mapping",
+      "output": "BLIND_REVIEW + HANDOFF",
+      "gate": "G2"
+    },
+    {
+      "id": "BLIND_CALIBRATE",
+      "team": "neutral",
+      "role": "blind_calibrate",
+      "dependencies": [
+        "BLIND_1",
+        "BLIND_2"
+      ],
+      "allowed_reports": [
+        "BLIND_1",
+        "BLIND_2",
+        "BLIND_PREP"
+      ],
+      "artifact_allowlist": [
+        "frozen blind reviews",
+        "restricted mapping",
+        "anonymization audit",
+        "benchmark verification and selection metadata"
+      ],
+      "input_policy": "restricted; no common inputs",
+      "output": "BLIND_CALIBRATION + HANDOFF",
+      "gate": "G2"
     }
-  ]
+  ],
+  "conditional_tasks": [
+    {
+      "id": "MATERIAL_ASSESSMENT",
+      "team": "neutral",
+      "role": "material_assessor",
+      "trigger": "user material received within approved scope",
+      "input_policy": "scoped approved non-benchmark material and impacted evidence only",
+      "output": "MATERIAL_REGISTER impact record + HANDOFF",
+      "gate": "G1",
+      "rules": "coordinator/MATERIAL_UPDATES.md"
+    }
+  ],
+  "gate_requirements": {
+    "G2": [
+      "INTAKE",
+      "JOURNAL",
+      "BENCHMARK_SELECT"
+    ],
+    "G4": [
+      "FINAL",
+      "BLIND_CALIBRATE"
+    ],
+    "blocked_evaluation": "report incomplete; never claim full evaluation; explicit user decision required to accept partial outputs"
+  }
 }

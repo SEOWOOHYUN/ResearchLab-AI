@@ -7,3 +7,5 @@ Work 또는 사용 가능한 Dot을 연다. [START.md](../START.md)의 실행 �
 G0 기능 점검은 최초 테스트 응답의 독립성뿐 아니라 양 가상 결과 동결 후 상호 전달 및 후속 검토도 확인한다. 실제 연구에서도 [자료 전달 규칙](../coordinator/ROUTING_RULES.md)에 따라 초기 독립 판단과 이후 정보 교환을 분리한다.
 
 G4에서는 [M2 전체 통합 원고](../templates/M2_MANUSCRIPT.md)와 최종 검증 보고서 등을 확인한다. 패치 목록만 받는 것이 기본 산출물이 아니다.
+
+시작할 때 또는 실행 중 Scientific/Writing/Structural/Figure Reference, 데이터, 반례를 첨부하고 활용 목적을 지정할 수 있다. [추가 자료 규칙](../coordinator/MATERIAL_UPDATES.md)을 따른다. 비교 평가용 논문은 Benchmark로 표시하고 작성팀에 전달하지 않는다. FINAL 이후 새 블라인드 리뷰어 2명의 평가를 받고 G4에서 비교 보고서를 함께 검토한다.

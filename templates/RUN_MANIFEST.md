@@ -26,3 +26,8 @@ Journal Profile 버전:
 사용자 승인 기록 및 비교 기준 변경 이력:
 
 G2 입력 동결 ID / G3 변경 승인 이력 / G4 최종 결정:
+
+Material Register / active Reference snapshot:
+Restricted Benchmark Set version (식별정보는 제한 기록에 별도 보관):
+추가 자료 영향 판정 및 STALE/재검증 단계:
+동결 M2 버전 / 익명 패킷 버전 / 블라인드 리뷰 ID 및 비교 평가 상태:
